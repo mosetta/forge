@@ -1,0 +1,70 @@
+{
+  "name": "@mosetta/forge",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "A code sandbox for mosetta projects with local WebAssembly checks, server builds, previews and releases.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosetta/forge.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "files": [
+    "tiles",
+    "site-pages.json",
+    "forge.svg",
+    "cover.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./shell": "./tiles/shell/shell.component.tsx",
+    "./sandbox": "./tiles/sandbox/sandbox.component.tsx"
+  },
+  "mosetta": {
+    "title": "Forge",
+    "assetExtensions": [
+      ".mjs",
+      ".tgz",
+      ".wasm"
+    ],
+    "icon": "forge.svg",
+    "cover": "cover.svg"
+  },
+  "scripts": {
+    "assets": "node scripts/buildAssets.mjs",
+    "build": "pnpm assets && mosetta build --root .",
+    "check": "tsc --noEmit && vitest run",
+    "test": "pnpm check && node scripts/testBuild.mjs",
+    "prepack": "pnpm assets"
+  },
+  "dependencies": {
+    "@mosetta/browser-forge": "0.0.20-stage.20261213213543",
+    "@mosetta/core": "0.0.60-stage.20261213213543",
+    "@mosetta/react": "0.0.60-stage.20261213213543",
+    "@mosetta/server-action": "0.0.60-stage.20261213213543",
+    "@mosetta/ui": "0.0.60-stage.20261213213543",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@mosetta/build": "0.0.60-stage.20261213213543",
+    "@mosetta/cli": "0.0.60-stage.20261213213543",
+    "@mosetta/tar": "0.0.60-stage.20261213213543",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.24.2",
+    "esbuild-wasm": "0.24.2",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.2.0",
+      "react-dom": "19.2.0",
+      "scheduler": "0.27.0"
+    }
+  }
+}

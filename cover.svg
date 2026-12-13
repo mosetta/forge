@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Forge code sandbox</title>
+  <rect width="640" height="360" fill="#12151f"/>
+  <rect x="36" y="34" width="568" height="292" rx="18" fill="#0c0e14" stroke="#525762"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M37 86H603M212 86V325" stroke="#525762"/>
+    <g stroke-width="8">
+      <path d="M66 60h1M83 60h1M100 60h1" stroke="#d8b47c"/>
+      <path d="M66 120h116M66 154h98M66 188h76M66 222h89" stroke="#525762"/>
+      <path d="M389 136h84M389 220h132" stroke="#c084fc"/>
+      <path d="M412 164h120M412 192h73M389 248h56" stroke="#34d399"/>
+    </g>
+    <path d="M274 162l-29 28 29 28M330 162l29 28-29 28M308 150l-13 80" stroke="#d8b47c" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+  <text x="145" y="67" font-family="system-ui,sans-serif" font-size="21" font-weight="600" fill="#f2ede4">Forge</text>
+</svg>

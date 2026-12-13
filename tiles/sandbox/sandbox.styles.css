@@ -1,0 +1,38 @@
+.forge {
+  min-height: 100vh;
+  background: var(--nc-bg);
+  color: var(--nc-ink);
+  font: 15px/1.5 system-ui, sans-serif;
+  --dui-composer-bg: var(--nc-code-bg);
+  --dui-composer-ink: var(--nc-code-fg);
+}
+.forge * { box-sizing: border-box; }
+.forge-page { max-width: 1152px; margin: auto; padding: 28px clamp(16px, 4vw, 48px); }
+.forge-header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.forge-header span, .forge p { color: var(--nc-muted); }
+.forge a { color: var(--nc-accent); text-decoration: none; }
+.forge a:hover { text-decoration: underline; }
+.forge h1 { font-size: 32px; margin: 32px 0 4px; letter-spacing: -.03em; }
+.forge h2 { font-size: 14px; font-weight: 600; margin: 0 0 12px; overflow-wrap: anywhere; }
+.forge p { margin: 0 0 24px; }
+.forge-code, .forge-output { border: 1px solid var(--nc-border); background: var(--nc-surface); border-radius: 14px; }
+.forge-code { display: grid; grid-template-columns: minmax(210px, 28%) 1fr; }
+.forge nav, .forge-editor, .forge-output { min-width: 0; padding: 18px; }
+.forge nav { border-right: 1px solid var(--nc-border); max-height: 560px; overflow: auto; }
+.forge button { cursor: pointer; font: inherit; border: 1px solid var(--nc-border); background: var(--nc-surface-2); color: inherit; border-radius: 8px; padding: 8px 14px; }
+.forge nav button { display: block; width: 100%; padding: 8px; text-align: left; font-size: 13px; overflow-wrap: anywhere; background: transparent; border-color: transparent; }
+.forge button:hover:enabled { background: var(--nc-surface-hover); }
+.forge nav button[aria-current] { background: var(--nc-accent-soft); color: var(--nc-accent); }
+.forge button:disabled { opacity: .55; cursor: default; }
+.forge :is(button, a):focus-visible { box-shadow: var(--nc-focus-shadow); }
+.forge .dui-composer__field, .forge-output pre { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
+.forge .dui-composer__field { min-height: 300px; }
+.forge-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.forge-toolbar button:nth-child(3):enabled { background: var(--nc-accent); color: var(--nc-accent-ink); }
+.forge-output pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; margin: 0; }
+.forge-output pre[data-failed='true'] { color: var(--nc-danger); }
+@media (max-width: 680px) {
+  .forge-code { grid-template-columns: 1fr; }
+  .forge nav { max-height: 175px; border-right: 0; border-bottom: 1px solid var(--nc-border); }
+  .forge-toolbar button { flex: 1 1 145px; }
+}

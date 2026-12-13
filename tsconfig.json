@@ -1,0 +1,11 @@
+{
+  "extends": "@mosetta/core/tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "allowJs": false,
+    "target": "ES2022",
+    "outDir": "./dist",
+    "incremental": false,
+    "emitDecoratorMetadata": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "palette": "@mosetta/forge",
+  "version": "0.0.1",
+  "entries": [
+    {
+      "kind": "pages",
+      "name": "workbenchForge",
+      "locked": true,
+      "document": {
+        "id": "forgeRoot",
+        "pattern": "/workbench/forge",
+        "reference": "@mosetta/forge@0.0.1/shell",
+        "children": [
+          {
+            "id": "forgeSandbox",
+            "reference": "@mosetta/forge@0.0.1/sandbox",
+            "children": [],
+            "ssr": false
+          }
+        ],
+        "ssr": false,
+        "meta": {
+          "title": "Forge · mosetta"
+        },
+        "settings": {
+          "versions": {
+            "shared": {
+              "react": {
+                "singleton": true
+              },
+              "react-dom": {
+                "singleton": true
+              },
+              "scheduler": {
+                "singleton": true
+              },
+              "@mosetta/di": {
+                "singleton": true
+              },
+              "@mosetta/runtime": {
+                "singleton": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
