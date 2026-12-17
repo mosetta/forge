@@ -1,3 +1,3 @@
 import { defineEditorSide } from '@mosetta/react/editor';
 
-export default defineEditorSide({ preview: 'self' });
+export default defineEditorSide({ previewSize: 'wide', preview: 'self' });

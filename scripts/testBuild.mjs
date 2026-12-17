@@ -35,7 +35,9 @@ try {
   const tools = serverSide.offers.actions.filter((action) => action.mcp);
   assert.deepEqual(tools.map((action) => action.mcp.name).sort(), ['build_draft', 'check_code', 'release_code']);
   assert.ok(tools.every((action) => action.capabilities.includes('host.outbound') && action.input.type === 'object'));
-  const assets = publicManifest.entities.find(({ id }) => id === palette + '/sandbox/component').assets;
+  const sandbox = publicManifest.entities.find(({ id }) => id === palette + '/sandbox/component');
+  assert.equal(sandbox.previewSize, 'wide');
+  const assets = sandbox.assets;
   for (const file of ['esbuild.wasm', 'worker.bundle.mjs', 'ts-libs.tgz', 'typescript.esm.mjs']) {
     const emitted = assets.find((name) => name.replace(/_[a-f0-9]{8}(?=\.[^.]+$)/, '') === file);
     assert.ok(emitted, file);
