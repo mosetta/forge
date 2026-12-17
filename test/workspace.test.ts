@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import pkg from '../package.json';
 import pages from '../site-pages.json';
 import { Workspace } from '../tiles/sandbox/workspace';
 import type { IWorkspacePort } from '../tiles/sandbox/workspace';
@@ -15,9 +16,10 @@ function ports(): IWorkspacePort {
 
 describe('Forge workspace', () => {
   it('mounts the sandbox in a locked Workbench page @ui:forge.shell.managed-page', () => {
+    expect(pages.version).toBe(pkg.version);
     expect(pages.entries[0]).toMatchObject({
       kind: 'pages', locked: true,
-      document: { pattern: '/workbench/forge', reference: '@mosetta/forge@0.0.1/shell', children: [{ reference: '@mosetta/forge@0.0.1/sandbox' }] },
+      document: { pattern: '/workbench/forge', reference: `@mosetta/forge@${pkg.version}/shell`, children: [{ reference: `@mosetta/forge@${pkg.version}/sandbox` }] },
     });
   });
 

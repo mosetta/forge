@@ -1,7 +1,7 @@
 {
   "format": 1,
   "palette": "@mosetta/forge",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "entries": [
     {
       "kind": "pages",
@@ -10,11 +10,11 @@
       "document": {
         "id": "forgeRoot",
         "pattern": "/workbench/forge",
-        "reference": "@mosetta/forge@0.0.1/shell",
+        "reference": "@mosetta/forge@0.0.3/shell",
         "children": [
           {
             "id": "forgeSandbox",
-            "reference": "@mosetta/forge@0.0.1/sandbox",
+            "reference": "@mosetta/forge@0.0.3/sandbox",
             "children": [],
             "ssr": false
           }
