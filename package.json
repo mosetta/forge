@@ -1,6 +1,6 @@
 {
   "name": "@mosetta/forge",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "MIT",
   "description": "A code sandbox for mosetta projects with local WebAssembly checks, server builds, previews and releases.",
   "repository": {
@@ -39,18 +39,18 @@
     "prepack": "pnpm assets"
   },
   "dependencies": {
-    "@mosetta/browser-forge": "0.0.21-stage.20261216232852",
-    "@mosetta/core": "0.0.61-stage.20261216232852",
-    "@mosetta/react": "0.0.61-stage.20261216232852",
-    "@mosetta/server-action": "0.0.61-stage.20261216232852",
-    "@mosetta/ui": "0.0.61-stage.20261216232852",
+    "@mosetta/browser-forge": "0.0.21-stage.20261217121546",
+    "@mosetta/core": "0.0.61-stage.20261217121546",
+    "@mosetta/react": "0.0.61-stage.20261217121546",
+    "@mosetta/server-action": "0.0.61-stage.20261217121546",
+    "@mosetta/ui": "0.0.61-stage.20261217121546",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
-    "@mosetta/build": "0.0.61-stage.20261216232852",
-    "@mosetta/cli": "0.0.61-stage.20261216232852",
-    "@mosetta/tar": "0.0.61-stage.20261216232852",
+    "@mosetta/build": "0.0.61-stage.20261217121546",
+    "@mosetta/cli": "0.0.61-stage.20261217121546",
+    "@mosetta/tar": "0.0.61-stage.20261217121546",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
