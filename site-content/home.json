@@ -1,0 +1,33 @@
+{
+  "id": "home",
+  "reference": "@mosetta/forge@0.0.4/shell",
+  "pattern": "/",
+  "ssr": true,
+  "meta": {
+    "title": "Mosetta Forge — In-Browser Tile Code Sandbox Palette",
+    "description": "A code sandbox for Mosetta projects with local WebAssembly checks, isolated server draft builds, live previews, and releases."
+  },
+  "settings": {
+    "versions": {
+      "shared": {
+        "react": { "singleton": true },
+        "react-dom": { "singleton": true },
+        "scheduler": { "singleton": true },
+        "@mosetta/di": { "singleton": true },
+        "@mosetta/runtime": { "singleton": true }
+      }
+    }
+  },
+  "children": [
+    {
+      "id": "forge-showcase",
+      "reference": "@mosetta/forge@0.0.4/forgeShowcase",
+      "children": [],
+      "settings": {
+        "cabinetOrigin": "https://platform.mosetta.link",
+        "docsOrigin": "https://docs.mosetta.dev",
+        "projectOrigin": "https://forge.mosetta.link"
+      }
+    }
+  ]
+}

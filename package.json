@@ -19,7 +19,8 @@
   ],
   "exports": {
     "./shell": "./tiles/shell/shell.component.tsx",
-    "./sandbox": "./tiles/sandbox/sandbox.component.tsx"
+    "./sandbox": "./tiles/sandbox/sandbox.component.tsx",
+    "./forgeShowcase": "./tiles/forgeShowcase/forgeShowcase.component.tsx"
   },
   "mosetta": {
     "title": "Forge",
