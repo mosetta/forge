@@ -1,7 +1,7 @@
 // Builds the static browser assets for `@mosetta/browser-forge` into an output folder:
 //   worker.bundle.mjs       — @mosetta/build + esbuild-wasm JS + PackageStore + TS host
-//   esbuild.wasm            — esbuild-wasm WASM
-//   typescript.esm.mjs      — TypeScript compiler/language-service ESM wrapper
+//   esbuild.wasm.gz         — gzip-compressed esbuild-wasm WASM (~3 MB)
+//   typescript.esm.mjs.gz   — gzip-compressed TypeScript compiler ESM wrapper (~1.2 MB)
 //   ts-libs.tgz             — minimal ESNext + DOM lib.*.d.ts archive
 //
 import fs from 'node:fs';
@@ -101,10 +101,13 @@ await build({
   },
 });
 
-fs.copyFileSync(esbuildWasmPath, path.join(outDir, 'esbuild.wasm'));
+fs.writeFileSync(path.join(outDir, 'esbuild.wasm.gz'), await gzip(fs.readFileSync(esbuildWasmPath)));
+fs.rmSync(path.join(outDir, 'esbuild.wasm'), { force: true });
 
 const tsRaw = fs.readFileSync(tsJsPath, 'utf8');
-fs.writeFileSync(path.join(outDir, 'typescript.esm.mjs'), `const module = { exports: {} };\nconst exports = module.exports;\n${tsRaw}\nexport default module.exports;\n`);
+const tsEsm = `const module = { exports: {} };\nconst exports = module.exports;\n${tsRaw}\nexport default module.exports;\n`;
+fs.writeFileSync(path.join(outDir, 'typescript.esm.mjs.gz'), await gzip(Buffer.from(tsEsm, 'utf8')));
+fs.rmSync(path.join(outDir, 'typescript.esm.mjs'), { force: true });
 
 const libFiles = fs.readdirSync(tsLibDir)
   .filter((f) => f.startsWith('lib.') && f.endsWith('.d.ts') && !f.includes('webworker') && !f.includes('scripthost'))

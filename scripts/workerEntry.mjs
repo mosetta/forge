@@ -38,18 +38,41 @@ function makeTarballUrl(name, version) {
     .replace('__VER__', encodeURIComponent(version));
 }
 
+async function initializeEsbuild(esbuildWasmUrl, worker) {
+  const res = await fetch(esbuildWasmUrl);
+  if (!res.ok) throw new Error(`Failed to fetch esbuild wasm (${res.status})`);
+  const raw = new Uint8Array(await res.arrayBuffer());
+  const isGzip = raw.length >= 2 && raw[0] === 0x1f && raw[1] === 0x8b;
+  const wasmBytes = isGzip ? await gunzip(raw) : raw;
+  const wasmModule = await WebAssembly.compile(wasmBytes);
+  await esbuild.initialize({ wasmModule, worker });
+}
+
 async function initWorker(payload, port) {
   if (!engine) {
     // Dedicated nested worker avoids Chrome's 4ms timer clamping on Go Wasm scheduling
-    await esbuild.initialize({ wasmURL: payload.esbuildWasmUrl, worker: true });
+    await initializeEsbuild(payload.esbuildWasmUrl, true);
     engine = {
       transform: (code, options) => esbuild.transform(code, options),
       bundle: (options) => esbuild.build(options),
     };
   }
   if (!tsMod && payload.typescriptUrl) {
-    const imported = await import(/* @vite-ignore */ payload.typescriptUrl);
-    tsMod = imported.default ?? imported;
+    let tsUrl = payload.typescriptUrl;
+    let blobUrl = null;
+    if (tsUrl.endsWith('.gz')) {
+      const res = await fetch(tsUrl);
+      if (!res.ok) throw new Error(`Failed to fetch TypeScript compiler (${res.status})`);
+      const bytes = await gunzip(new Uint8Array(await res.arrayBuffer()));
+      blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'text/javascript' }));
+      tsUrl = blobUrl;
+    }
+    try {
+      const imported = await import(/* @vite-ignore */ tsUrl);
+      tsMod = imported.default ?? imported;
+    } finally {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+    }
   }
   if (port) {
     evaluateFn = createPortEvaluate(port);
@@ -268,7 +291,7 @@ async function syntax({ path, text, esbuildWasmUrl }) {
   if (!['ts', 'tsx', 'js', 'jsx', 'json', 'css'].includes(loader)) {
     throw new Error('Choose a TypeScript, JavaScript, JSON or CSS file to check.');
   }
-  await esbuild.initialize({ wasmURL: esbuildWasmUrl, worker: false });
+  await initializeEsbuild(esbuildWasmUrl, false);
   await esbuild.transform(text, { loader, sourcefile: path });
   return { ok: true };
 }

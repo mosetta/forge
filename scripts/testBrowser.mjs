@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const mime = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.wasm': 'application/wasm', '.tgz': 'application/gzip',
+  '.json': 'application/json', '.wasm': 'application/wasm', '.tgz': 'application/gzip', '.gz': 'application/gzip',
 };
 
 async function projectApi(request) {

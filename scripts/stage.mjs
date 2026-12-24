@@ -41,7 +41,7 @@ assert.deepEqual(actions.flatMap((action) => action.mcp ? [action.mcp.name] : []
 const component = manifest.entities.find(({ id }) => id === release + '/sandbox/component');
 const assets = component.assets.filter((file) => !file.endsWith('.css'));
 assert.deepEqual(assets.map((file) => file.replace(/_[a-f0-9]{8}(?=\.[^.]+$)/, '')).sort(),
-  ['esbuild.wasm', 'ts-libs.tgz', 'typescript.esm.mjs', 'worker.bundle.mjs']);
+  ['esbuild.wasm.gz', 'ts-libs.tgz', 'typescript.esm.mjs.gz', 'worker.bundle.mjs']);
 for (const name of assets) assert.ok((await fs.stat(pub + '/sandbox/' + name)).size > 1024);
 const pages = await read(pub + '/site-pages.json');
 assert.equal(pages.entries[0].document.pattern, '/workbench/forge');

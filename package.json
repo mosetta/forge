@@ -1,6 +1,6 @@
 {
   "name": "@mosetta/forge",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "license": "MIT",
   "description": "A code sandbox for mosetta projects with local WebAssembly checks, server builds, previews and releases.",
   "repository": {
@@ -25,6 +25,7 @@
   "mosetta": {
     "title": "Forge",
     "assetExtensions": [
+      ".gz",
       ".mjs",
       ".tgz",
       ".wasm"

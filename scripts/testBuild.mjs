@@ -38,7 +38,7 @@ try {
   const sandbox = publicManifest.entities.find(({ id }) => id === palette + '/sandbox/component');
   assert.equal(sandbox.previewSize, 'wide');
   const assets = sandbox.assets;
-  for (const file of ['esbuild.wasm', 'worker.bundle.mjs', 'ts-libs.tgz', 'typescript.esm.mjs']) {
+  for (const file of ['esbuild.wasm.gz', 'worker.bundle.mjs', 'ts-libs.tgz', 'typescript.esm.mjs.gz']) {
     const emitted = assets.find((name) => name.replace(/_[a-f0-9]{8}(?=\.[^.]+$)/, '') === file);
     assert.ok(emitted, file);
     assert.ok((await fs.stat(path.join(published, 'sandbox', emitted))).size > 1024);

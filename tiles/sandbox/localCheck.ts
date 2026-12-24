@@ -1,7 +1,7 @@
 import { BrowserForgeClient, ForgeBuildError, lockMatchesPackageJson } from '@mosetta/browser-forge';
 import worker from './assets/worker.bundle.mjs';
-import wasm from './assets/esbuild.wasm';
-import ts from './assets/typescript.esm.mjs';
+import wasm from './assets/esbuild.wasm.gz';
+import ts from './assets/typescript.esm.mjs.gz';
 import libs from './assets/ts-libs.tgz';
 import type { ISourceTree } from './sandboxCommon';
 
