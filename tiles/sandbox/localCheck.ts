@@ -4,6 +4,7 @@ import wasm from './assets/esbuild.wasm.gz';
 import ts from './assets/typescript.esm.mjs.gz';
 import libs from './assets/ts-libs.tgz';
 import type { ISourceTree } from './sandboxCommon';
+import { SyntaxWorkerRunner } from './syntaxWorker';
 
 const BASE = '/__mosetta__/forge';
 
@@ -14,34 +15,20 @@ function localAsset(url: string): string {
   return BASE + '/assets/' + name;
 }
 
-function checkFile(path: string, text: string): Promise<string> {
-  const webWorker = new Worker(localAsset(worker), { type: 'module' });
-  return new Promise<string>((resolve, reject) => {
-    const timeout = setTimeout(() => {
-      webWorker.terminate();
-      reject(new ForgeBuildError('Syntax check timed out.'));
-    }, 45_000);
-    const finish = (error?: string) => {
-      clearTimeout(timeout);
-      webWorker.terminate();
-      if (error) reject(new ForgeBuildError(error));
-      else resolve(`Syntax check passed for ${path}. Save a snapshot to build the full palette on the server.`);
-    };
-    webWorker.onerror = (event) => finish(event.message || 'The compiler failed to start.');
-    webWorker.onmessage = (event) => finish(event.data.ok ? undefined : event.data.error || 'Syntax check failed.');
-    webWorker.postMessage({ id: 1, op: 'syntax', payload: { path, text, esbuildWasmUrl: localAsset(wasm) } });
-  });
-}
-
 /** Check unsaved files locally, with no writes to the project or its lockfile. */
 export class LocalCheck {
   private client?: BrowserForgeClient;
+  private syntaxRunner?: SyntaxWorkerRunner;
 
   async check(tree: ISourceTree, path: string): Promise<string> {
     if (!BrowserForgeClient.isSupported()) throw new ForgeBuildError('This browser does not support WebAssembly workers.');
     const { files } = tree;
     if (!lockMatchesPackageJson(files['package.json'], files['pnpm-lock.yaml']) || files['mosetta.build.mjs']) {
-      return checkFile(path, files[path]);
+      this.syntaxRunner ??= new SyntaxWorkerRunner({
+        workerUrl: localAsset(worker),
+        wasmUrl: localAsset(wasm),
+      });
+      return this.syntaxRunner.check(path, files[path]);
     }
     this.client ??= new BrowserForgeClient({
       assets: {
@@ -55,5 +42,9 @@ export class LocalCheck {
     return `Local build passed in ${Math.round(report.times.totalMs)} ms.\n${report.output}`;
   }
 
-  dispose(): void { this.client?.dispose(); }
+  dispose(): void {
+    this.syntaxRunner?.dispose();
+    this.syntaxRunner = undefined;
+    this.client?.dispose();
+  }
 }
