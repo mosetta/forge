@@ -285,13 +285,18 @@ async function buildPalette(payload) {
   };
 }
 
+let syntaxInitialized = false;
+
 // A new palette may have no lock yet. Syntax checking an unsaved file needs only esbuild.
 async function syntax({ path, text, esbuildWasmUrl }) {
   const loader = path.split('.').pop();
   if (!['ts', 'tsx', 'js', 'jsx', 'json', 'css'].includes(loader)) {
     throw new Error('Choose a TypeScript, JavaScript, JSON or CSS file to check.');
   }
-  await initializeEsbuild(esbuildWasmUrl, false);
+  if (!syntaxInitialized) {
+    await initializeEsbuild(esbuildWasmUrl, false);
+    syntaxInitialized = true;
+  }
   await esbuild.transform(text, { loader, sourcefile: path });
   return { ok: true };
 }

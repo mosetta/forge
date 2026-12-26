@@ -1,3 +1,6 @@
+/**
+ * @ui-surface none — Public marketing showcase landing page for the Forge palette project
+ */
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { defineComponentSide, useAddToHead, useIsPreviewMode, useSettings, useStyler } from '@mosetta/react';
